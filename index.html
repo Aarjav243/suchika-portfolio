@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Dr. Suchika Chopra — Applied Microeconomist, Assistant Professor at Krea University. Research on health shocks, gender wealth gaps, and household economics in India, the US, and Germany." />
+  <title>Dr. Suchika Chopra | Applied Microeconomist</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<!-- ════════════════ NAV ════════════════ -->
+<header>
+  <nav class="nav" id="nav" aria-label="Main navigation">
+    <div class="nav__wrap">
+      <a class="nav__logo" href="#hero">Dr. Suchika <em>Chopra</em></a>
+      <ul class="nav__links" id="navLinks">
+        <li><a href="#research">Research</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#teaching">Teaching</a></li>
+        <li><a href="#background">Background</a></li>
+        <li><a href="cv.pdf" class="nav__cv" target="_blank" rel="noopener">CV &darr;</a></li>
+      </ul>
+      <button class="nav__toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+
+<!-- ════════════════ HERO ════════════════ -->
+<!--
+  Visualization: Event Study DiD graph
+  Directly references her Job Market Paper:
+  "The Effects of Health Shocks on Time Spent in Home Production"
+  Method: Difference-in-Differences with event study specification
+  Y-axis: Estimated effect on hours in home production (weekly)
+  X-axis: Periods relative to health shock event (t = −4 to +4)
+  Pre-period coefficients: near zero (parallel trends satisfied)
+  Post-period: significantly negative (health shock reduces home production)
+  Datasets: HRS + CAMS (Health and Retirement Study)
+-->
+<section class="hero" id="hero" aria-labelledby="hero-name">
+
+  <svg class="hero__viz" viewBox="0 0 680 520" fill="none"
+       xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img"
+       aria-label="Event study plot: Effect of health shocks on time in home production">
+
+    <!-- ── Axes ── -->
+    <line x1="90" y1="445" x2="635" y2="445" stroke="#DDE3EC" stroke-width="1.5"/>
+    <line x1="90" y1="65"  x2="90"  y2="445" stroke="#DDE3EC" stroke-width="1.5"/>
+
+    <!-- ── Zero line (horizontal, dashed) ── -->
+    <line x1="90" y1="240" x2="635" y2="240"
+          stroke="#C4C4D0" stroke-width="1" stroke-dasharray="5 4" opacity="0.7"/>
+
+    <!-- ── Event time marker (t = −0.5, between pre and post) ── -->
+    <line x1="326" y1="65" x2="326" y2="445"
+          stroke="#B8841E" stroke-width="1" stroke-dasharray="4 4" opacity="0.5"/>
+    <rect x="294" y="65" width="64" height="18" rx="3" fill="#FAFAF7" opacity="0.95"/>
+    <text x="326" y="78" font-family="Space Grotesk, sans-serif" font-size="9.5"
+          fill="#B8841E" text-anchor="middle" font-weight="600" letter-spacing="0.5">
+      HEALTH SHOCK
+    </text>
+
+    <!-- ── Y-axis grid lines (subtle) ── -->
+    <g stroke="#F0EEE8" stroke-width="1">
+      <line x1="90" y1="195" x2="635" y2="195"/><!-- +1 -->
+      <line x1="90" y1="285" x2="635" y2="285"/><!-- -1 -->
+      <line x1="90" y1="330" x2="635" y2="330"/><!-- -2 -->
+      <line x1="90" y1="375" x2="635" y2="375"/><!-- -3 -->
+      <line x1="90" y1="420" x2="635" y2="420"/><!-- -4 -->
+    </g>
+
+    <!-- ── Y-axis tick labels ── -->
+    <g font-family="Space Grotesk, sans-serif" font-size="10" fill="#AAB4C4" text-anchor="end">
+      <text x="82" y="244">0</text>
+      <text x="82" y="199">1</text>
+      <text x="82" y="289">−1</text>
+      <text x="82" y="334">−2</text>
+      <text x="82" y="379">−3</text>
+      <text x="82" y="424">−4</text>
+    </g>
+
+    <!-- ── X-axis tick labels (t = −4 to +4) ── -->
+    <!-- t positions: x = 90 + (t+4)*67.5 -->
+    <!-- t=-4:90, t=-3:157.5, t=-2:225, t=-1:292.5, t=0:360, t=1:427.5, t=2:495, t=3:562.5, t=4:630 -->
+    <g font-family="Space Grotesk, sans-serif" font-size="10" fill="#AAB4C4" text-anchor="middle">
+      <text x="90"    y="460">−4</text>
+      <text x="157.5" y="460">−3</text>
+      <text x="225"   y="460">−2</text>
+      <text x="292.5" y="460">−1</text>
+      <text x="360"   y="460">0</text>
+      <text x="427.5" y="460">+1</text>
+      <text x="495"   y="460">+2</text>
+      <text x="562.5" y="460">+3</text>
+      <text x="630"   y="460">+4</text>
+    </g>
+
+    <!-- ── Axis labels ── -->
+    <text x="362" y="485" font-family="Space Grotesk, sans-serif" font-size="10.5"
+          fill="#8A97AA" text-anchor="middle" letter-spacing="0.8">
+      Periods Relative to Health Shock
+    </text>
+    <text x="32" y="240" font-family="Space Grotesk, sans-serif" font-size="10.5"
+          fill="#8A97AA" text-anchor="middle" letter-spacing="0.8"
+          transform="rotate(-90 32 240)">
+      Hours in Home Production (Weekly)
+    </text>
+
+    <!-- ══════════════════════════════════════
+         PRE-PERIOD: t = −4, −3, −2
+         Coefficients near zero (parallel trends)
+    ══════════════════════════════════════ -->
+
+    <!-- CI band pre-period (shaded) -->
+    <path d="M90,220 L157.5,232 L225,218 L225,255 L157.5,266 L90,257 Z"
+          fill="#1A3557" opacity="0.07"/>
+
+    <!-- t = −4: β = 0.08, CI [−0.32, 0.48] -->
+    <line x1="90" y1="222" x2="90" y2="257"  stroke="#1A3557" stroke-width="1.2" opacity="0.4"/>
+    <line x1="84" y1="222" x2="96" y2="222"  stroke="#1A3557" stroke-width="1.2" opacity="0.4"/>
+    <line x1="84" y1="257" x2="96" y2="257"  stroke="#1A3557" stroke-width="1.2" opacity="0.4"/>
+    <circle cx="90" cy="236" r="4.5" fill="#1A3557" opacity="0.55"/>
+
+    <!-- t = −3: β = −0.12, CI [−0.48, 0.24] -->
+    <line x1="157.5" y1="233" x2="157.5" y2="265"  stroke="#1A3557" stroke-width="1.2" opacity="0.4"/>
+    <line x1="151.5" y1="233" x2="163.5" y2="233"  stroke="#1A3557" stroke-width="1.2" opacity="0.4"/>
+    <line x1="151.5" y1="265" x2="163.5" y2="265"  stroke="#1A3557" stroke-width="1.2" opacity="0.4"/>
+    <circle cx="157.5" cy="245" r="4.5" fill="#1A3557" opacity="0.55"/>
+
+    <!-- t = −2: β = 0.09, CI [−0.27, 0.45] -->
+    <line x1="225" y1="220" x2="225" y2="252"  stroke="#1A3557" stroke-width="1.2" opacity="0.4"/>
+    <line x1="219" y1="220" x2="231" y2="220"  stroke="#1A3557" stroke-width="1.2" opacity="0.4"/>
+    <line x1="219" y1="252" x2="231" y2="252"  stroke="#1A3557" stroke-width="1.2" opacity="0.4"/>
+    <circle cx="225" cy="236" r="4.5" fill="#1A3557" opacity="0.55"/>
+
+    <!-- t = −1: Reference period (open circle at zero, no CI) -->
+    <circle cx="292.5" cy="240" r="5" fill="none" stroke="#1A3557" stroke-width="1.5" opacity="0.4"/>
+    <text x="292.5" y="228" font-family="Space Grotesk, sans-serif" font-size="9"
+          fill="#AAB4C4" text-anchor="middle">ref.</text>
+
+    <!-- ══════════════════════════════════════
+         POST-PERIOD: t = 0, 1, 2, 3, 4
+         Significantly negative, growing effect
+    ══════════════════════════════════════ -->
+
+    <!-- CI band post-period (shaded) -->
+    <path d="M360,252 L427.5,292 L495,317 L562.5,335 L630,344
+             L630,438 L562.5,418 L495,386 L427.5,349 L360,307 Z"
+          fill="#0E2340" opacity="0.09"/>
+
+    <!-- Connecting line through point estimates (post-period) -->
+    <path d="M360,278 L427.5,318 L495,349 L562.5,374 L630,390"
+          stroke="#0E2340" stroke-width="1.8" stroke-linejoin="round" opacity="0.5"
+          fill="none"/>
+
+    <!-- t = 0: β = −0.82, CI [−1.41, −0.23] — onset -->
+    <line x1="360" y1="251" x2="360" y2="304"  stroke="#0E2340" stroke-width="1.4"/>
+    <line x1="354" y1="251" x2="366" y2="251"  stroke="#0E2340" stroke-width="1.4"/>
+    <line x1="354" y1="304" x2="366" y2="304"  stroke="#0E2340" stroke-width="1.4"/>
+    <circle cx="360" cy="277" r="5.5" fill="#0E2340"/>
+
+    <!-- t = +1: β = −1.72, CI [−2.35, −1.09] -->
+    <line x1="427.5" y1="291" x2="427.5" y2="348"  stroke="#0E2340" stroke-width="1.4"/>
+    <line x1="421.5" y1="291" x2="433.5" y2="291"  stroke="#0E2340" stroke-width="1.4"/>
+    <line x1="421.5" y1="348" x2="433.5" y2="348"  stroke="#0E2340" stroke-width="1.4"/>
+    <circle cx="427.5" cy="317" r="5.5" fill="#0E2340"/>
+
+    <!-- t = +2: β = −2.42, CI [−3.18, −1.66] -->
+    <line x1="495" y1="315" x2="495" y2="385"  stroke="#0E2340" stroke-width="1.4"/>
+    <line x1="489" y1="315" x2="501" y2="315"  stroke="#0E2340" stroke-width="1.4"/>
+    <line x1="489" y1="385" x2="501" y2="385"  stroke="#0E2340" stroke-width="1.4"/>
+    <circle cx="495" cy="349" r="5.5" fill="#0E2340"/>
+
+    <!-- t = +3: β = −2.96, CI [−3.86, −2.06] -->
+    <line x1="562.5" y1="333" x2="562.5" y2="416"  stroke="#0E2340" stroke-width="1.4"/>
+    <line x1="556.5" y1="333" x2="568.5" y2="333"  stroke="#0E2340" stroke-width="1.4"/>
+    <line x1="556.5" y1="416" x2="568.5" y2="416"  stroke="#0E2340" stroke-width="1.4"/>
+    <circle cx="562.5" cy="373" r="5.5" fill="#0E2340"/>
+
+    <!-- t = +4: β = −3.28, CI [−4.33, −2.23] — sustained -->
+    <line x1="630" y1="341" x2="630" y2="437"  stroke="#0E2340" stroke-width="1.4"/>
+    <line x1="624" y1="341" x2="636" y2="341"  stroke="#0E2340" stroke-width="1.4"/>
+    <line x1="624" y1="437" x2="636" y2="437"  stroke="#0E2340" stroke-width="1.4"/>
+    <circle cx="630" cy="388" r="5.5" fill="#0E2340"/>
+
+    <!-- ── Legend / annotation box ── -->
+    <rect x="112" y="320" width="168" height="64" rx="4"
+          fill="white" opacity="0.92" stroke="#DDE3EC" stroke-width="1"/>
+    <text x="122" y="338" font-family="Space Grotesk, sans-serif" font-size="9"
+          fill="#8A97AA" letter-spacing="0.8" font-weight="600">DiD EVENT STUDY · HRS+CAMS</text>
+    <line x1="122" y1="348" x2="144" y2="348" stroke="#0E2340" stroke-width="1.5"/>
+    <circle cx="133" cy="348" r="3" fill="#0E2340"/>
+    <text x="150" y="352" font-family="Space Grotesk, sans-serif" font-size="9.5" fill="#4A5568">
+      Coeff. estimate
+    </text>
+    <rect x="122" y="360" width="22" height="8" rx="2" fill="#0E2340" opacity="0.09"/>
+    <text x="150" y="370" font-family="Space Grotesk, sans-serif" font-size="9.5" fill="#4A5568">
+      95% CI band
+    </text>
+
+    <!-- ── Title of paper (subtle, at top) ── -->
+    <text x="362" y="82" font-family="Cormorant Garamond, serif" font-size="13"
+          fill="#0C1B2E" text-anchor="middle" font-style="italic" opacity="0.6">
+      "Effects of Health Shocks on Time in Home Production"
+    </text>
+  </svg>
+
+  <!-- Name block -->
+  <div class="hero__top">
+    <div class="hero__name-block">
+      <div class="hero__pre">
+        <div class="hero__pre-line"></div>
+        <span class="eyebrow">Applied Microeconomist &middot; Krea University</span>
+      </div>
+      <h1 class="hero__name" id="hero-name">
+        Suchika <em>Chopra</em>
+      </h1>
+    </div>
+  </div>
+
+  <!-- Credentials strip -->
+  <div class="hero__strip">
+    <div class="hero__strip-inner">
+      <div class="hero__fact">
+        <div class="hero__fact-label">Research Fields</div>
+        <div class="hero__fact-value"><em>Health</em> &amp; Labor Economics</div>
+      </div>
+      <div class="hero__fact">
+        <div class="hero__fact-label">Doctoral Training</div>
+        <div class="hero__fact-value">University of <em>Georgia</em></div>
+      </div>
+      <div class="hero__fact">
+        <div class="hero__fact-label">Dissertation</div>
+        <div class="hero__fact-value"><em>Essays</em> in Health Shocks &amp; the Gender Wealth Gap</div>
+      </div>
+      <div class="hero__actions">
+        <a href="#research" class="btn btn--dark">View Research</a>
+        <a href="cv.pdf" class="btn btn--outline" target="_blank" rel="noopener">Download CV</a>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- ════════════════ RESEARCH ════════════════ -->
+<section class="research" id="research" aria-labelledby="research-heading">
+
+  <div class="research__header">
+    <div>
+      <p class="eyebrow" style="margin-bottom: 0.5rem;">
+        Six Papers &middot; India · United States · Germany
+      </p>
+      <h2 class="research__title" id="research-heading">
+        Research &amp; <em>Papers</em>
+      </h2>
+    </div>
+    <div class="research__filters" role="group" aria-label="Filter by field">
+      <button class="filter-btn active" data-field="all">All</button>
+      <button class="filter-btn" data-field="health">Health</button>
+      <button class="filter-btn" data-field="gender">Gender</button>
+      <button class="filter-btn" data-field="labor">Labor</button>
+      <button class="filter-btn" data-field="aging">Aging</button>
+    </div>
+  </div>
+
+  <ol class="papers-list" id="papersList" aria-label="Research papers">
+
+    <!-- ── 01: JMP ── -->
+    <li class="paper-row" data-field="health aging" role="article"
+        aria-expanded="false" tabindex="0">
+      <div class="paper-row__head">
+        <div class="paper-row__num" aria-hidden="true">01</div>
+        <div class="paper-row__meta">
+          <div class="paper-row__status paper-row__status--jmp">
+            ★ Job Market Paper
+          </div>
+          <h3 class="paper-row__title">
+            The Effects of Health Shocks on Time Spent<br>in Home Production
+          </h3>
+          <p class="paper-row__byline">Suchika Chopra &middot; SSRN 2022</p>
+          <div class="paper-row__tags">
+            <span class="tag">Health Economics</span>
+            <span class="tag">Time Allocation</span>
+            <span class="tag">DiD Event Study</span>
+            <span class="tag">HRS · CAMS</span>
+            <span class="tag">United States</span>
+          </div>
+        </div>
+        <div class="paper-row__right">
+          <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4274592"
+             class="paper-row__link" target="_blank" rel="noopener" aria-label="Open SSRN paper">
+            SSRN
+            <svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <path d="M1 9L9 1M9 1H3M9 1v6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+          <div class="paper-row__chevron" aria-hidden="true">
+            <svg viewBox="0 0 9 9" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M1 3l3.5 3.5L8 3" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+      <div class="paper-row__body" role="region" aria-label="Abstract">
+        <div class="paper-row__body-inner">
+          <p class="paper-row__abstract">
+            Health shocks impose costs beyond direct medical expenditure — they disrupt the time households
+            spend producing goods and services at home. This paper examines the causal impact of health
+            deterioration on time devoted to home production activities among retirees, using data from the
+            Health and Retirement Study (HRS) matched with the Consumption and Activities Mail Survey
+            (CAMS). Employing a difference-in-differences event study specification, I find that the onset
+            of a psychiatric diagnosis, depression, or a significant decline in self-reported health leads
+            to a substantial and persistent reduction in weekly home production hours. The effects are
+            concentrated among those with limited household and social support networks. This paper
+            evaluates whether accounting for household production helps sustain effective consumption
+            during a health shock, or whether it exacerbates the overall welfare impact — finding evidence
+            for the latter. These non-monetary costs are systematically missed by analyses that focus
+            exclusively on medical spending and labor supply.
+          </p>
+          <div class="paper-row__extra">
+            <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4274592"
+               class="btn btn--dark" target="_blank" rel="noopener">Open on SSRN</a>
+          </div>
+        </div>
+      </div>
+    </li>
+
+    <!-- ── 02: Gender Wealth Gap Germany ── -->
+    <li class="paper-row" data-field="gender" role="article"
+        aria-expanded="false" tabindex="0">
+      <div class="paper-row__head">
+        <div class="paper-row__num" aria-hidden="true">02</div>
+        <div class="paper-row__meta">
+          <div class="paper-row__status paper-row__status--wip">Work in Progress</div>
+          <h3 class="paper-row__title">
+            Understanding the Gender Wealth Gap in Germany:<br>Asset Value vs. Asset Ownership
+          </h3>
+          <p class="paper-row__byline">Suchika Chopra</p>
+          <div class="paper-row__tags">
+            <span class="tag">Gender Economics</span>
+            <span class="tag">Wealth Inequality</span>
+            <span class="tag">Decomposition</span>
+            <span class="tag">SOEP</span>
+            <span class="tag">Germany</span>
+          </div>
+        </div>
+        <div class="paper-row__right">
+          <span class="paper-row__link" style="cursor:default; opacity:0.5;">On Request</span>
+          <div class="paper-row__chevron" aria-hidden="true">
+            <svg viewBox="0 0 9 9" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M1 3l3.5 3.5L8 3" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+      <div class="paper-row__body" role="region" aria-label="Abstract">
+        <div class="paper-row__body-inner">
+          <p class="paper-row__abstract">
+            Using data from the German Socio-Economic Panel (SOEP), this paper documents and
+            investigates the gender wealth gap among married and cohabiting couples in Germany.
+            The analysis reveals that the gap operates at two distinct margins: differences in
+            asset ownership at the extensive margin — whether a given asset is held at all —
+            and differences in wealth conditional on ownership at the intensive margin.
+            Decomposition analysis shows that both channels contribute meaningfully to the
+            overall gap. I examine the roles of risk preferences, personality characteristics,
+            and the allocation of domestic labor in explaining these patterns, with implications
+            for how targeted policies should be designed to close wealth inequality between
+            genders. Presented at the BITS Pilani Annual Conference on Economics and Finance
+            (February 2024) and the Delhi School of Economics Winter School (December 2024).
+          </p>
+          <div class="paper-row__extra">
+            <a href="#contact" class="btn btn--dark">Request Draft</a>
+          </div>
+        </div>
+      </div>
+    </li>
+
+    <!-- ── 03: Hysterectomy & Depression ── -->
+    <li class="paper-row" data-field="health gender" role="article"
+        aria-expanded="false" tabindex="0">
+      <div class="paper-row__head">
+        <div class="paper-row__num" aria-hidden="true">03</div>
+        <div class="paper-row__meta">
+          <div class="paper-row__status paper-row__status--women">Work in Progress</div>
+          <h3 class="paper-row__title">
+            The Hidden Cost of Hysterectomy: Unpacking the Link<br>Between Hysterectomy and Depression in Indian Women
+          </h3>
+          <p class="paper-row__byline">Suchika Chopra &amp; Karan Babbar</p>
+          <div class="paper-row__tags">
+            <span class="tag">Women's Health</span>
+            <span class="tag">Mental Health</span>
+            <span class="tag">NFHS</span>
+            <span class="tag">India</span>
+            <span class="tag">Marginalization</span>
+          </div>
+        </div>
+        <div class="paper-row__right">
+          <span class="paper-row__link" style="cursor:default; opacity:0.5;">On Request</span>
+          <div class="paper-row__chevron" aria-hidden="true">
+            <svg viewBox="0 0 9 9" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M1 3l3.5 3.5L8 3" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+      <div class="paper-row__body" role="region" aria-label="Abstract">
+        <div class="paper-row__body-inner">
+          <p class="paper-row__abstract">
+            Hysterectomy is the second most common surgical procedure among reproductive-age
+            women in India, yet its mental health consequences remain largely unstudied. Using
+            nationally representative data from the National Family Health Survey (NFHS), we
+            document a significant association between hysterectomy and depression among Indian
+            women. We find that the odds of depression are substantially higher among women who
+            have undergone the procedure, with effects particularly pronounced among socially
+            and economically marginalized women and those in paid employment. Our findings
+            highlight the hidden psychological costs of surgical interventions that are often
+            treated as purely physical — with direct implications for post-operative care
+            protocols and mental health integration in India's public health system.
+          </p>
+          <div class="paper-row__extra">
+            <a href="#contact" class="btn btn--dark">Request Draft</a>
+          </div>
+        </div>
+      </div>
+    </li>
+
+    <!-- ── 04: Political Representation & Healthcare ── -->
+    <li class="paper-row" data-field="health gender" role="article"
+        aria-expanded="false" tabindex="0">
+      <div class="paper-row__head">
+        <div class="paper-row__num" aria-hidden="true">04</div>
+        <div class="paper-row__meta">
+          <div class="paper-row__status paper-row__status--women">Work in Progress</div>
+          <h3 class="paper-row__title">
+            Political Representation and Gender Equity<br>in Health Care Utilization
+          </h3>
+          <p class="paper-row__byline">Suchika Chopra &amp; Soumya Pal</p>
+          <div class="paper-row__tags">
+            <span class="tag">Political Economy</span>
+            <span class="tag">Gender Equity</span>
+            <span class="tag">State Insurance</span>
+            <span class="tag">India</span>
+            <span class="tag">Quasi-Experiment</span>
+          </div>
+        </div>
+        <div class="paper-row__right">
+          <span class="paper-row__link" style="cursor:default; opacity:0.5;">On Request</span>
+          <div class="paper-row__chevron" aria-hidden="true">
+            <svg viewBox="0 0 9 9" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M1 3l3.5 3.5L8 3" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+      <div class="paper-row__body" role="region" aria-label="Abstract">
+        <div class="paper-row__body-inner">
+          <p class="paper-row__abstract">
+            Does having more women in political office improve women's access to healthcare?
+            We study this question using administrative data from India's state-level health
+            insurance scheme, exploiting variation in female legislative representation across
+            Indian states over time to estimate its effect on the gender gap in hospital
+            utilization. We find that states with greater female legislative presence show
+            significantly faster convergence in gendered hospital use rates, driven by
+            mechanisms of enhanced outreach, responsive service delivery, and
+            demand-side awareness. The results suggest that political representation
+            operates as a meaningful — and underappreciated — lever for closing gender gaps
+            in access to publicly provided health services.
+          </p>
+          <div class="paper-row__extra">
+            <a href="#contact" class="btn btn--dark">Request Draft</a>
+          </div>
+        </div>
+      </div>
+    </li>
+
+    <!-- ── 05: HCBS / Nursing Homes ── -->
+    <li class="paper-row" data-field="health aging" role="article"
+        aria-expanded="false" tabindex="0">
+      <div class="paper-row__head">
+        <div class="paper-row__num" aria-hidden="true">05</div>
+        <div class="paper-row__meta">
+          <div class="paper-row__status paper-row__status--wip">Work in Progress</div>
+          <h3 class="paper-row__title">
+            Home and Community-Based Services:<br>A Strategy to Decrease Nursing Home Use?
+          </h3>
+          <p class="paper-row__byline">Suchika Chopra</p>
+          <div class="paper-row__tags">
+            <span class="tag">Long-Term Care</span>
+            <span class="tag">Aging Policy</span>
+            <span class="tag">HCBS</span>
+            <span class="tag">County Panel</span>
+            <span class="tag">United States</span>
+          </div>
+        </div>
+        <div class="paper-row__right">
+          <span class="paper-row__link" style="cursor:default; opacity:0.5;">On Request</span>
+          <div class="paper-row__chevron" aria-hidden="true">
+            <svg viewBox="0 0 9 9" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M1 3l3.5 3.5L8 3" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+      <div class="paper-row__body" role="region" aria-label="Abstract">
+        <div class="paper-row__body-inner">
+          <p class="paper-row__abstract">
+            Institutional long-term care is expensive, often preference-inconsistent for elderly
+            individuals, and increasingly difficult to scale as populations age. This paper asks
+            whether expanding access to Home and Community-Based Services (HCBS) can serve as
+            a substitute for nursing home care. Using a county-level panel dataset for the
+            United States covering 2000–2019, I document substantial geographic variation in
+            HCBS establishment density and workforce, and estimate the causal impact of HCBS
+            expansion on nursing home occupancy. Results indicate significant substitution:
+            growth in HCBS availability meaningfully reduces nursing home utilization,
+            with implications for aging policy design in contexts where institutional care
+            capacity is constrained or undesirable. Presented at the German Association of
+            Health Economics Annual Conference, Paderborn (March 2025).
+          </p>
+          <div class="paper-row__extra">
+            <a href="#contact" class="btn btn--dark">Request Draft</a>
+          </div>
+        </div>
+      </div>
+    </li>
+
+    <!-- ── 06: Children of Unilateral Divorce ── -->
+    <li class="paper-row" data-field="labor gender" role="article"
+        aria-expanded="false" tabindex="0">
+      <div class="paper-row__head">
+        <div class="paper-row__num" aria-hidden="true">06</div>
+        <div class="paper-row__meta">
+          <div class="paper-row__status paper-row__status--wip">Work in Progress</div>
+          <h3 class="paper-row__title">
+            Children of Unilateral Divorce Law
+          </h3>
+          <p class="paper-row__byline">Suchika Chopra &amp; Pablo Troncoso</p>
+          <div class="paper-row__tags">
+            <span class="tag">Labor Force Participation</span>
+            <span class="tag">Family Economics</span>
+            <span class="tag">Divorce Law</span>
+            <span class="tag">Gender</span>
+            <span class="tag">Policy Variation</span>
+          </div>
+        </div>
+        <div class="paper-row__right">
+          <span class="paper-row__link" style="cursor:default; opacity:0.5;">On Request</span>
+          <div class="paper-row__chevron" aria-hidden="true">
+            <svg viewBox="0 0 9 9" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M1 3l3.5 3.5L8 3" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+      <div class="paper-row__body" role="region" aria-label="Abstract">
+        <div class="paper-row__body-inner">
+          <p class="paper-row__abstract">
+            Does experiencing parental divorce in childhood affect adult labor market outcomes?
+            We exploit staggered state-level adoption of unilateral divorce laws as an
+            instrument for parental divorce exposure, using this policy variation to identify
+            causal effects on adult labor force participation. Children exposed to parental
+            divorce show significant reductions in labor force participation that persist into
+            adulthood — with effects that vary substantially by gender. Women experience
+            larger reductions, consistent with divergent role modeling, expectations about
+            household income stability, and human capital investment formed during childhood.
+            The results contribute to growing evidence on the long-run economic consequences
+            of early family disruption.
+          </p>
+          <div class="paper-row__extra">
+            <a href="#contact" class="btn btn--dark">Request Draft</a>
+          </div>
+        </div>
+      </div>
+    </li>
+
+  </ol>
+</section>
+
+<!-- ════════════════ ABOUT ════════════════ -->
+<section class="about" id="about" aria-labelledby="about-heading">
+
+  <div class="about__top">
+    <blockquote class="about__quote">
+      "My research asks what economics misses when it only counts money. The answer,
+      almost always, involves <em>gender</em> — and the hidden costs borne by those
+      we study least carefully."
+    </blockquote>
+
+    <div class="about__body-col">
+      <p class="eyebrow eyebrow--light" style="margin-bottom: 1rem;">About</p>
+      <p class="about__body">
+        Dr. Suchika Chopra is an Assistant Professor of Economics at Krea University.
+        She holds a PhD in Economics from the University of Georgia, where her dissertation —
+        <em>Essays in Health Shocks and the Gender Wealth Gap</em> — examined the
+        non-monetary costs of health deterioration and the structural roots of wealth
+        inequality between genders.
+      </p>
+      <p class="about__body">
+        Her empirical work uses quasi-experimental methods — difference-in-differences,
+        event study designs, decomposition analysis — applied to questions where the
+        costs that matter most are the ones that don't show up in standard data.
+        She draws on the HRS and CAMS for the United States, the SOEP for Germany,
+        and the NFHS and state administrative records for India.
+      </p>
+      <p class="about__body">
+        Before her doctorate, she was a Research Assistant in the Monetary Policy
+        Department at the Reserve Bank of India, an Economics Writer at Mint (Hindustan
+        Times), and a Policy Intern at Niti Aayog — experiences that anchor her
+        academic work in deep institutional knowledge of the Indian economy.
+      </p>
+      <div class="about__links">
+        <a href="mailto:suchika.chopra@krea.edu.in" class="about__link">Email &rarr;</a>
+        <a href="https://scholar.google.com/citations?user=QDLmeasAAAAJ"
+           class="about__link" target="_blank" rel="noopener">Google Scholar &rarr;</a>
+        <a href="https://papers.ssrn.com/sol3/cf_dev/AbsByAuth.cfm?per_id=5199055"
+           class="about__link" target="_blank" rel="noopener">SSRN &rarr;</a>
+        <a href="https://x.com/suchikachopra"
+           class="about__link" target="_blank" rel="noopener">X / Twitter &rarr;</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Geography strip: three research contexts -->
+  <div class="geo-strip" aria-label="Research geographies">
+
+    <div class="geo-item">
+      <div class="geo-item__flag" aria-hidden="true">🇮🇳</div>
+      <div class="geo-item__country">India</div>
+      <div class="geo-item__data">NFHS &middot; State Insurance Scheme</div>
+      <div class="geo-item__topics">
+        <strong>Hysterectomy &amp; depression</strong> among marginalized women.<br>
+        <strong>Female political representation</strong> and healthcare access.<br>
+        Institutional context: <strong>Ayushman Bharat</strong> &amp; state-level policy variation.
+      </div>
+    </div>
+
+    <div class="geo-item">
+      <div class="geo-item__flag" aria-hidden="true">🇺🇸</div>
+      <div class="geo-item__country">United States</div>
+      <div class="geo-item__data">HRS &middot; CAMS &middot; County Panel</div>
+      <div class="geo-item__topics">
+        <strong>Health shocks &amp; home production time</strong> — the non-monetary cost of illness.<br>
+        <strong>HCBS vs. nursing home care</strong> — aging policy and substitution.<br>
+        Datasets: <strong>Health and Retirement Study</strong> &amp; CAMS.
+      </div>
+    </div>
+
+    <div class="geo-item">
+      <div class="geo-item__flag" aria-hidden="true">🇩🇪</div>
+      <div class="geo-item__country">Germany</div>
+      <div class="geo-item__data">SOEP &middot; German Socio-Economic Panel</div>
+      <div class="geo-item__topics">
+        <strong>Gender wealth gap</strong> — asset ownership vs. asset value.<br>
+        Extensive and intensive margin decomposition.<br>
+        Risk preferences, personality &amp; <strong>domestic labor</strong> as mediating channels.
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Three pillars -->
+  <div class="about__pillars">
+    <div class="fade-in">
+      <div class="pillar__num" aria-hidden="true">01</div>
+      <div class="pillar__line"></div>
+      <div class="pillar__title">Health &amp; Time Allocation</div>
+      <p class="pillar__text">
+        Health shocks impose costs beyond medical bills — they reshape how households
+        allocate time. Her JMP quantifies these non-monetary costs for retirees using
+        DiD event study methods applied to HRS and CAMS data.
+      </p>
+    </div>
+    <div class="fade-in">
+      <div class="pillar__num" aria-hidden="true">02</div>
+      <div class="pillar__line"></div>
+      <div class="pillar__title">Gender Economics</div>
+      <p class="pillar__text">
+        Gender runs through every project: the wealth gap, the depression toll of
+        hysterectomy, the representation dividend for women's healthcare, the
+        labor market consequences of childhood family disruption.
+      </p>
+    </div>
+    <div class="fade-in">
+      <div class="pillar__num" aria-hidden="true">03</div>
+      <div class="pillar__line"></div>
+      <div class="pillar__title">Quasi-Experimental Methods</div>
+      <p class="pillar__text">
+        DiD event studies, decomposition analysis, and state-level policy variation
+        as instruments — applied to questions where randomized experiments are
+        impossible but credible identification is still achievable.
+      </p>
+    </div>
+  </div>
+
+</section>
+
+<!-- ════════════════ TEACHING ════════════════ -->
+<section class="teaching" id="teaching" aria-labelledby="teaching-heading">
+  <div class="teaching__inner">
+    <div class="teaching__header">
+      <h2 class="teaching__title" id="teaching-heading">
+        Teaching at<br><em>Krea University</em>
+      </h2>
+      <p class="teaching__intro">
+        Courses connect economic theory with the analytical tools students need to
+        evaluate causal claims rigorously. Student feedback consistently highlights
+        active engagement and a focus on conceptual mastery over slide-reading.
+      </p>
+    </div>
+
+    <div class="courses" role="list" aria-label="Courses taught at Krea University">
+      <article class="course fade-in" role="listitem">
+        <div class="course__num" aria-hidden="true">01</div>
+        <div class="course__name">Statistics for Economics</div>
+        <div class="course__level">UG · Core</div>
+        <p class="course__desc">Probability, inference, and statistical reasoning as foundations for economic analysis. Students learn to read and evaluate empirical claims critically.</p>
+      </article>
+      <article class="course fade-in" role="listitem">
+        <div class="course__num" aria-hidden="true">02</div>
+        <div class="course__name">Labour Economics</div>
+        <div class="course__level">UG / PG · Elective</div>
+        <p class="course__desc">Labor supply and demand, human capital, wage determination, discrimination, and the formal-informal divide — with emphasis on Indian labor market evidence.</p>
+      </article>
+      <article class="course fade-in" role="listitem">
+        <div class="course__num" aria-hidden="true">03</div>
+        <div class="course__name">Health Economics</div>
+        <div class="course__level">UG / PG · Elective</div>
+        <p class="course__desc">Insurance markets, information asymmetries, healthcare demand, and policy evaluation. Case studies from India and cross-national comparative evidence.</p>
+      </article>
+      <article class="course fade-in" role="listitem">
+        <div class="course__num" aria-hidden="true">04</div>
+        <div class="course__name">Econometrics I</div>
+        <div class="course__level">PG · Core Methods</div>
+        <p class="course__desc">OLS, inference, endogeneity, instrumental variables, and panel data. Heavy emphasis on understanding what identification means and when it fails.</p>
+      </article>
+      <article class="course fade-in" role="listitem">
+        <div class="course__num" aria-hidden="true">05</div>
+        <div class="course__name">Statistical Programming</div>
+        <div class="course__level">UG · Applied</div>
+        <p class="course__desc">Introduction to Stata and R for economic data analysis — data cleaning, visualization, regression, and replication of published empirical results.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════ BACKGROUND ════════════════ -->
+<section class="background" id="background" aria-labelledby="background-heading">
+  <div class="background__inner">
+    <div class="background__header">
+      <p class="eyebrow" style="margin-bottom: 0.75rem;">Experience &amp; Education</p>
+      <h2 class="background__title" id="background-heading">
+        Academic &amp; Professional <em>Background</em>
+      </h2>
+    </div>
+
+    <div class="background__cols">
+
+      <div>
+        <p class="tl-label">Experience</p>
+        <ol class="timeline" aria-label="Professional experience">
+          <li class="tl-item fade-in">
+            <div class="tl-dot" aria-hidden="true"></div>
+            <div class="tl-period">2023 – Present</div>
+            <div class="tl-role">Assistant Professor of Economics</div>
+            <div class="tl-org">Krea University &middot; Sri City, Andhra Pradesh</div>
+            <p class="tl-desc">Teaching and research in health and labor economics. Active research agenda across India, the US, and Germany. Presenting at international conferences including YSI INET, Delhi School of Economics, and German Association of Health Economics.</p>
+          </li>
+          <li class="tl-item fade-in">
+            <div class="tl-dot" aria-hidden="true"></div>
+            <div class="tl-period">2018 – 2023</div>
+            <div class="tl-role">PhD Researcher in Economics</div>
+            <div class="tl-org">University of Georgia &middot; Terry College of Business</div>
+            <p class="tl-desc">Dissertation: <em>"Essays in Health Shocks and the Gender Wealth Gap."</em> Trained in applied microeconomics and quasi-experimental identification. TA for Macro II (doctoral), Intermediate Macro, and Public Sector Economics.</p>
+          </li>
+          <li class="tl-item fade-in">
+            <div class="tl-dot" aria-hidden="true"></div>
+            <div class="tl-period">2017 – 2018</div>
+            <div class="tl-role">Research Assistant</div>
+            <div class="tl-org">Reserve Bank of India &middot; Monetary Policy Department, Mumbai</div>
+            <p class="tl-desc">Analyzed monetary policy transmission channels — how policy rate changes propagate through lending rates, credit supply, and household consumption.</p>
+          </li>
+          <li class="tl-item fade-in">
+            <div class="tl-dot" aria-hidden="true"></div>
+            <div class="tl-period">2016 – 2017</div>
+            <div class="tl-role">Economics Content Writer</div>
+            <div class="tl-org">Mint &middot; Hindustan Times, New Delhi</div>
+            <p class="tl-desc">Wrote analytical pieces on macroeconomics, fiscal policy, and trade for a national business readership.</p>
+          </li>
+          <li class="tl-item fade-in">
+            <div class="tl-dot" aria-hidden="true"></div>
+            <div class="tl-period">2016</div>
+            <div class="tl-role">Research Intern</div>
+            <div class="tl-org">Niti Aayog, Government of India &middot; New Delhi</div>
+            <p class="tl-desc">Infrastructure Division. Analyzed public-private partnership models in road infrastructure development.</p>
+          </li>
+        </ol>
+      </div>
+
+      <div>
+        <p class="tl-label">Education</p>
+        <div class="edu-cards">
+          <div class="edu-card fade-in">
+            <div class="edu-card__bar" aria-hidden="true"></div>
+            <div class="edu-card__degree">PhD in Economics</div>
+            <div class="edu-card__field">Applied Microeconomics &middot; Health &amp; Gender</div>
+            <div class="edu-card__inst">University of Georgia</div>
+            <div class="edu-card__year">Terry College of Business &middot; 2023</div>
+          </div>
+          <div class="edu-card fade-in">
+            <div class="edu-card__bar" aria-hidden="true"></div>
+            <div class="edu-card__degree">MA in Economics</div>
+            <div class="edu-card__field">Economics</div>
+            <div class="edu-card__inst">Jawaharlal Nehru University</div>
+            <div class="edu-card__year">New Delhi &middot; 2017</div>
+          </div>
+          <div class="edu-card fade-in">
+            <div class="edu-card__bar" aria-hidden="true"></div>
+            <div class="edu-card__degree">BA (Hons) Economics</div>
+            <div class="edu-card__field">Economics</div>
+            <div class="edu-card__inst">University of Delhi</div>
+            <div class="edu-card__year">New Delhi &middot; 2015</div>
+          </div>
+          <div class="edu-card fade-in" style="background: rgba(14,35,64,0.025);">
+            <div class="edu-card__bar" aria-hidden="true"></div>
+            <div class="edu-card__degree" style="font-size: var(--t-base);">JSIT Scholar, 2024</div>
+            <div class="edu-card__field">Junior Summer Institute on Training</div>
+            <div class="edu-card__inst">University of Wisconsin–Madison</div>
+            <div class="edu-card__year">Retirement &amp; Disability Research Center</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════ CONTACT ════════════════ -->
+<section class="contact" id="contact" aria-labelledby="contact-heading">
+  <div class="contact__inner">
+    <div>
+      <p class="eyebrow eyebrow--light" style="margin-bottom: 1rem;">Get In Touch</p>
+      <h2 class="contact__head" id="contact-heading">
+        Research collaboration,<br><em>paper requests,</em><br>or student inquiries.
+      </h2>
+      <p class="contact__sub">
+        I welcome outreach from researchers interested in collaboration or co-authorship,
+        students seeking research assistantships, journalists covering health or gender
+        economics, and fellow economists working on health shocks, aging, or gender wealth gaps.
+      </p>
+      <div class="contact__details">
+        <div class="contact__row">
+          <div class="contact__icon" aria-hidden="true">✉</div>
+          <div class="contact__info">
+            <strong>Email</strong>
+            <span>suchika.chopra@krea.edu.in</span>
+          </div>
+        </div>
+        <div class="contact__row">
+          <div class="contact__icon" aria-hidden="true">🏛</div>
+          <div class="contact__info">
+            <strong>Office</strong>
+            <span>School of Intradisciplinary and Applied Studies<br>Krea University, Sri City, Chittoor District, AP 517646</span>
+          </div>
+        </div>
+        <div class="contact__row">
+          <div class="contact__icon" aria-hidden="true">🐦</div>
+          <div class="contact__info">
+            <strong>Twitter / X</strong>
+            <span><a href="https://x.com/suchikachopra" style="color:rgba(255,255,255,0.6); text-decoration:underline;" target="_blank" rel="noopener">@suchikachopra</a></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact__form-wrap">
+      <div class="contact__form-title">Send a Message</div>
+      <form action="#" method="POST" aria-label="Contact form">
+        <div class="form-group">
+          <label class="form-label" for="name">Name</label>
+          <input class="form-input" type="text" id="name" name="name"
+                 placeholder="Your name" autocomplete="name" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="email">Email</label>
+          <input class="form-input" type="email" id="email" name="email"
+                 placeholder="your@email.com" autocomplete="email" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="subject">Subject</label>
+          <input class="form-input" type="text" id="subject" name="subject"
+                 placeholder="Paper request, collaboration, student inquiry…" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="message">Message</label>
+          <textarea class="form-textarea" id="message" name="message"
+                    placeholder="Describe your question or interest…" required></textarea>
+        </div>
+        <button class="form-submit" type="submit">Send Message</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ════════════════ FOOTER ════════════════ -->
+<footer class="footer" role="contentinfo">
+  <div class="footer__inner">
+    <div class="footer__logo">Dr. Suchika <em>Chopra</em></div>
+    <p class="footer__copy">
+      &copy; <span id="year"></span> &middot; Krea University &middot; Applied Microeconomics
+    </p>
+    <nav class="footer__nav" aria-label="Footer navigation">
+      <a href="#research">Research</a>
+      <a href="#about">About</a>
+      <a href="#teaching">Teaching</a>
+      <a href="#contact">Contact</a>
+      <a href="cv.pdf" target="_blank" rel="noopener">CV</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+</body>
+</html>
